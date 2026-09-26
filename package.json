@@ -1,0 +1,59 @@
+{
+  "name": "ts-auth-boilerplate",
+  "version": "0.1.0",
+  "description": "Reusable JWT auth: inbound JWKS-verified bearer tokens for Fastify, outbound audience-keyed M2M token issuance, with pluggable caching and single-flight stampede protection.",
+  "type": "module",
+  "license": "ISC",
+  "author": "nishant.kumar@dareaisearch.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DareAISearch/ts-auth-boilerplate.git"
+  },
+  "homepage": "https://github.com/DareAISearch/ts-auth-boilerplate#readme",
+  "bugs": {
+    "url": "https://github.com/DareAISearch/ts-auth-boilerplate/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "scripts"
+  ],
+  "scripts": {
+    "preinstall": "node scripts/check-node-engine.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck:test": "tsc --project tsconfig.test.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "example": "tsx examples/fastify-server/server.ts"
+  },
+  "dependencies": {
+    "ioredis": "^6.0.0",
+    "jose": "^6.2.12",
+    "zod": "^4.6.5"
+  },
+  "peerDependencies": {
+    "fastify": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.6",
+    "fastify": "^5.12.5",
+    "prettier": "^3.9.9",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.2"
+  }
+}
