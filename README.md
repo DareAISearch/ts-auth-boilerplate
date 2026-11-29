@@ -12,14 +12,14 @@ Both directions share a pluggable cache abstraction (in-memory or Redis) and a s
 Not on the npm registry yet — install straight from this GitHub repo. Requires Node.js 24+.
 
 ```bash
-npm install github:DareAISearch/ts-auth-boilerplate#v0.1.0
+npm install github:DareAISearch/ts-auth-boilerplate#v0.1.1
 ```
 
 or in `package.json`:
 
 ```json
 "dependencies": {
-  "ts-auth-boilerplate": "github:DareAISearch/ts-auth-boilerplate#v0.1.0"
+  "ts-auth-boilerplate": "github:DareAISearch/ts-auth-boilerplate#v0.1.1"
 }
 ```
 
